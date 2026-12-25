@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "kick-tv-player",
+      "name": "kicktv-lite",
       "dependencies": {
         "hls.js": "1.4.14",
       },

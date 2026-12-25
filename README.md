@@ -1,4 +1,4 @@
-# KickTV — Player Leve para Smart TV
+# KickTV Lite — Player Leve para Smart TV
 
 Player web extremamente leve e responsivo para assistir transmissões da Kick direto pelo navegador de **qualquer Smart TV** (Samsung Tizen, LG webOS, Android TV / Google TV, Fire TV) e celular — sem precisar instalar aplicativos.
 
@@ -24,8 +24,8 @@ Player web extremamente leve e responsivo para assistir transmissões da Kick di
 Requisitos: [Node.js 22+](https://nodejs.org/) (ou Bun).
 
 ```bash
-git clone https://github.com/fabioaugustoo/kick-tv-player-lite.git
-cd kick-tv-player-lite
+git clone https://github.com/fabioaugustoo/kicktv-lite.git
+cd kicktv-lite
 npm install
 npm start
 ```

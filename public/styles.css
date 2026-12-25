@@ -94,6 +94,12 @@ html.cursor-hidden body *,
   color: #53fc18;
 }
 
+.brand-name .brand-lite {
+  color: #e4ebf2;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
 /* ============ BUSCA PRINCIPAL CENTRALIZADA ============ */
 
 .hero-search {
@@ -1080,6 +1086,11 @@ html.cursor-hidden body *,
   color: #9aa7b8;
 }
 
+.footer-credit-text {
+  display: inline-block;
+  margin: 3px 6px;
+}
+
 .footer-credit-item {
   display: inline-flex;
   align-items: center;
@@ -1089,7 +1100,14 @@ html.cursor-hidden body *,
 .footer-author {
   color: #e4ebf2;
   font-weight: 700;
-  margin-left: 4px;
+}
+
+.footer-gemini-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 5px;
+  vertical-align: -2px;
 }
 
 .footer-sep {

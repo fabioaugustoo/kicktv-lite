@@ -524,5 +524,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log('Kick TV Player listening on http://localhost:' + PORT);
+  console.log('KickTV Lite listening on http://localhost:' + PORT);
 });

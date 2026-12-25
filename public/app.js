@@ -409,7 +409,7 @@
     setCursorHidden(false);
     state.view = 'home';
     state.currentSlug = '';
-    document.title = 'Kick TV — Player Leve';
+    document.title = 'KickTV Lite';
     playerView.className = 'player-view hidden';
     homeView.className = 'view';
     renderRecent();
@@ -583,7 +583,7 @@
 
     homeView.className = 'view hidden';
     playerView.className = 'player-view';
-    document.title = slug + ' — Kick TV';
+    document.title = slug + ' — KickTV Lite';
 
     playerName.textContent = slug;
     playerViewers.textContent = '';
@@ -604,7 +604,7 @@
         state.channelInfo = info;
 
         playerName.textContent = info.username || slug;
-        document.title = (info.username || slug) + ' — Kick TV';
+        document.title = (info.username || slug) + ' — KickTV Lite';
         playerTitle.textContent = info.title || '';
 
         if (info.isLive) {

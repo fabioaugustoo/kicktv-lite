@@ -1,7 +1,7 @@
 {
-  "name": "kick-tv-player",
+  "name": "kicktv-lite",
   "version": "1.0.0",
-  "description": "Player leve e responsivo da Kick otimizado para navegadores de Smart TVs Samsung (Tizen) e celular",
+  "description": "KickTV Lite — Player leve e responsivo da Kick otimizado para navegadores de Smart TVs Samsung (Tizen) e celular",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
