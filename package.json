@@ -1,0 +1,15 @@
+{
+  "name": "kick-tv-player",
+  "version": "1.0.0",
+  "description": "Player leve e responsivo da Kick otimizado para navegadores de Smart TVs Samsung (Tizen) e celular",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "hls.js": "1.4.14"
+  }
+}

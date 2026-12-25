@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0b0e11">
+  <title>Kick TV — Assista Kick na Smart TV sem instalar nada</title>
+  <meta name="description" content="Player super leve da Kick feito para o navegador de qualquer Smart TV e celular. Sem instalar aplicativo, sem chat tampando o vídeo e com baixo delay.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kicktv.cloud.run/">
+  <meta property="og:title" content="Kick TV — Kick na Smart TV sem instalar nada">
+  <meta property="og:description" content="Abra direto no navegador de qualquer Smart TV: leve, tela cheia sem chat em cima do vídeo, qualidade ajustável e baixo delay.">
+  <meta property="og:image" content="https://kicktv.cloud.run/og-image.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kick TV — Kick na Smart TV sem instalar nada">
+  <meta name="twitter:description" content="Sem precisar baixar aplicativo: abra kicktv.cloud.run direto no navegador de qualquer Smart TV e assista Kick leve e sem chat na tela.">
+  <meta name="twitter:image" content="https://kicktv.cloud.run/og-image.jpg?v=2">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <div id="home-view" class="view">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" id="brand-link" class="brand" aria-label="Kick TV Início">
+          <span class="brand-mark">&#9654;</span>
+          <span class="brand-name">Kick<span>TV</span></span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Barra de pesquisa grande e centralizada -->
+      <section class="hero-search">
+        <form id="search-form" class="search-box" autocomplete="off">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Digite o nome do streamer da Kick..."
+            aria-label="Nome do streamer"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          >
+          <button type="submit" id="search-btn" class="btn-primary btn-search-go">Assistir</button>
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </form>
+      </section>
+
+      <!-- Canais recentes (salvos no navegador) -->
+      <section id="recent-section" class="section hidden">
+        <div class="section-head">
+          <h2 class="section-title">Assistidos recentemente</h2>
+          <button type="button" id="clear-recent-btn" class="btn-ghost-sm">Limpar</button>
+        </div>
+        <div id="recent-list" class="chip-row"></div>
+      </section>
+
+      <!-- Filtros por país / idioma -->
+      <section class="section">
+        <div class="filter-bar">
+          <div id="lang-tabs" class="lang-tabs">
+            <button type="button" class="lang-btn active" data-lang="pt">Brasil (PT)</button>
+            <button type="button" class="lang-btn" data-lang="all">Global</button>
+            <button type="button" class="lang-btn" data-lang="es">Espanhol</button>
+            <button type="button" class="lang-btn" data-lang="en">Inglês</button>
+            <button type="button" class="lang-btn" data-lang="fr">Francês</button>
+            <button type="button" class="lang-btn" data-lang="de">Alemão</button>
+            <button type="button" class="lang-btn" data-lang="ar">Árabe</button>
+            <button type="button" class="lang-btn" data-lang="tr">Turco</button>
+            <button type="button" class="lang-btn" data-lang="ru">Russo</button>
+            <button type="button" class="lang-btn" data-lang="ja">Japonês</button>
+          </div>
+          <button type="button" id="refresh-btn" class="btn-secondary btn-refresh">Atualizar</button>
+        </div>
+
+        <div class="status-row">
+          <span id="list-heading" class="list-heading">Ao vivo agora — Brasil (PT)</span>
+          <span id="list-meta" class="list-meta"></span>
+        </div>
+
+        <div id="home-error" class="alert-box hidden">
+          <p id="home-error-text">Não foi possível carregar as lives agora.</p>
+          <button type="button" id="home-retry-btn" class="btn-primary">Tentar novamente</button>
+        </div>
+
+        <div id="streams-grid" class="streams-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Projeto independente da comunidade criado para ampliar o acesso de espectadores e streamers em Smart TVs e outros dispositivos, sem vínculo oficial ou afiliação com a Kick.com.</p>
+    </footer>
+  </div>
+
+  <!-- TELA DO PLAYER (TELA CHEIA, SEM CHAT, SEM VOLUME) -->
+  <div id="player-view" class="player-view hidden">
+    <div id="video-stage" class="video-stage">
+      <video id="hls-video" class="hls-video" playsinline webkit-playsinline></video>
+      <div id="embed-stage" class="embed-stage hidden"></div>
+    </div>
+
+    <!-- Carregando -->
+    <div id="player-loader" class="center-overlay hidden">
+      <div class="spinner"></div>
+      <p id="loader-text" class="overlay-msg">Conectando à transmissão...</p>
+    </div>
+
+    <!-- Botão central caso o navegador bloqueie autoplay com som -->
+    <div id="autoplay-overlay" class="center-overlay hidden">
+      <button type="button" id="autoplay-btn" class="big-play-btn">&#9654; Iniciar transmissão</button>
+    </div>
+
+    <!-- Offline / Erro -->
+    <div id="player-error" class="center-overlay hidden">
+      <div class="error-card">
+        <h2 id="error-title" class="error-title">Canal offline</h2>
+        <p id="error-desc" class="error-desc">Este streamer não está ao vivo no momento.</p>
+        <div class="error-actions">
+          <button type="button" id="err-retry-btn" class="btn-primary">Tentar novamente</button>
+          <button type="button" id="err-embed-btn" class="btn-secondary">Abrir Player Oficial</button>
+          <button type="button" id="err-home-btn" class="btn-secondary">Voltar ao início</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cabeçalho limpo de informação da live (e barra compacta no Modo Oficial) -->
+    <div id="player-top" class="player-top">
+      <div class="channel-meta">
+        <div class="channel-line">
+          <span id="live-dot" class="live-dot"></span>
+          <strong id="player-name"></strong>
+          <span id="player-viewers" class="viewer-pill"></span>
+        </div>
+        <div id="player-title" class="channel-title"></div>
+      </div>
+      <!-- Ações mostradas no topo SOMENTE no Modo Oficial (iframe) -->
+      <div id="embed-top-actions" class="embed-top-actions hidden">
+        <button type="button" id="btn-back-embed" class="hud-btn">&#8592; Início</button>
+        <button type="button" id="btn-switch-embed" class="hud-btn">Trocar canal</button>
+        <button type="button" id="btn-mode-embed" class="hud-btn hud-btn-accent">Voltar p/ Modo Leve</button>
+      </div>
+    </div>
+
+    <!-- Dock centralizado de controles (todos os botões grandes e pertinho para o ponteiro da TV) -->
+    <div id="player-bottom" class="player-bottom">
+      <div class="player-dock">
+        <button type="button" id="btn-back" class="hud-btn">&#8592; Início</button>
+        <button type="button" id="btn-play" class="hud-btn hud-btn-primary">&#10074;&#10074; Pausar</button>
+        <button type="button" id="btn-live" class="live-jump-btn">&#9679; AO VIVO</button>
+        <div class="quality-wrap">
+          <div id="quality-menu" class="quality-menu hidden"></div>
+          <button type="button" id="btn-quality" class="hud-btn">Qualidade: Auto</button>
+        </div>
+        <button type="button" id="btn-fullscreen" class="hud-btn">&#x26F6; Tela cheia</button>
+        <button type="button" id="btn-switch" class="hud-btn">Trocar canal</button>
+        <button type="button" id="btn-mode" class="hud-btn hud-btn-accent">Modo: Leve</button>
+      </div>
+    </div>
+
+    <!-- Modal rápido para trocar de streamer sem sair do player -->
+    <div id="switch-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 class="modal-title">Ir para outro streamer</h3>
+        <form id="switch-form" autocomplete="off">
+          <input
+            id="switch-input"
+            type="text"
+            class="modal-input"
+            placeholder="Ex: gaules, dona, xqc..."
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          >
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Abrir</button>
+            <button type="button" id="switch-cancel" class="btn-secondary">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/hls.light.min.js"></script>
+  <script src="/app.js?v=4"></script>
+</body>
+</html>
