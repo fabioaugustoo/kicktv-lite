@@ -24,8 +24,8 @@ Player web extremamente leve e responsivo para assistir transmissões da Kick di
 Requisitos: [Node.js 22+](https://nodejs.org/) (ou Bun).
 
 ```bash
-git clone https://github.com/fabioaugustoo/kick-tv-player.git
-cd kick-tv-player
+git clone https://github.com/fabioaugustoo/kick-tv-player-lite.git
+cd kick-tv-player-lite
 npm install
 npm start
 ```
